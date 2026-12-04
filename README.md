@@ -19,3 +19,68 @@
 
 ```bash
 pip install -r requirements.txt
+
+```markdown
+## 🚀 快速开始
+
+### 准备目标
+
+将需要扫描的 URL 一行一个写入 `targets.txt`（支持 `example.com` 或 `http://example.com`）：
+
+```text
+http://target1.com
+https://target2.com
+```
+
+### 运行扫描
+
+```bash
+python ry.py -f targets.txt -o 数据.txt -t 5
+```
+
+### 参数说明
+
+| 参数 | 说明 | 默认值 |
+|------|------|--------|
+| `-f, --file` | 目标列表文件（必填） | - |
+| `-o, --output` | 输出报告文件 | `漏洞结果.txt` |
+| `-t, --threads` | 目标并发数 | `3` |
+
+## 📄 报告示例
+
+成功扫描后，会生成如下格式的报告：
+
+```text
+==================================================
+RuoYi Druid 扫描报告
+==================================================
+
+📊 统计摘要:
+  - 扫描总数: 50
+  - 漏洞数量: 2
+  - 失败数量: 48
+  - 总耗时: 125.34 秒
+
+✅ 成功目标详情 (弱口令/数据泄露/敏感文件)
+[1] 目标: http://target.com
+    漏洞类型: Druid 弱口令 + 敏感文件泄露
+    登录页: http://target.com/druid/login.html
+    凭证: admin/123456
+    敏感文件数量: 1
+    敏感文件列表:
+      - http://target.com/upload/2023/xx.pdf
+----------------------------------------
+
+🎯 漏洞网址清单 (仅网址，方便复制)
+http://target.com
+```
+
+## 🗺️ 后续计划 (Roadmap)
+
+- [ ] 支持字典外置，方便自定义弱口令
+- [ ] 增加对 `/druid/websession.json`、`/druid/sql.json` 等接口的检测
+- [ ] 支持代理池与随机 UA 规避 WAF
+- [ ] 导出 JSON / HTML 格式报告
+```
+
+
